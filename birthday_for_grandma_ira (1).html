@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101522">
+<title>Для бабушки Иры — с днём рождения!</title>
+<style>
+:root{--ink:#f7f3ed;--muted:#c9c4c0;--gold:#e8c58a;--pink:#e6a9a9;--night:#101522;--panel:#1a2131}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-snap-type:y proximity}body{margin:0;background:var(--night);color:var(--ink);font-family:Georgia,'Times New Roman',serif;overflow-x:hidden}a{color:inherit}
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--pink),var(--gold));z-index:20}
+nav{position:fixed;z-index:10;top:0;left:0;width:100%;display:flex;justify-content:space-between;align-items:center;padding:18px clamp(18px,5vw,70px);background:linear-gradient(#101522d9,transparent);font:11px/1.2 Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#e8d8c3}
+.nav-mark{display:flex;align-items:center;gap:10px}.dot{width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 15px var(--gold)}
+.nav-hint{opacity:.7}
+section{min-height:100svh;position:relative;display:grid;place-items:center;padding:100px 22px 70px;overflow:hidden;scroll-snap-align:start}
+.hero{background:radial-gradient(ellipse at 50% 70%,#57434b 0%,#252638 34%,#101522 75%);text-align:center}
+.hero:before,.hero:after{content:"";position:absolute;border:1px solid #e8c58a33;border-radius:50%;width:min(78vw,720px);aspect-ratio:1;animation:rotate 55s linear infinite}
+.hero:after{width:min(92vw,850px);animation-direction:reverse;opacity:.5}
+.orbit{position:absolute;width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 22px 5px #e8c58a88;top:22%;left:18%;animation:float 7s ease-in-out infinite}
+.orbit.two{top:72%;left:79%;width:5px;height:5px;animation-delay:-3s}
+.hero-inner{position:relative;z-index:1;max-width:850px;animation:rise 1.4s both}
+.eyebrow{font:11px Arial,sans-serif;letter-spacing:.34em;text-transform:uppercase;color:var(--gold);margin-bottom:28px}
+h1{font-size:clamp(48px,10vw,112px);font-weight:400;line-height:.98;letter-spacing:-.055em;margin:0}
+h1 em{font-weight:400;color:var(--gold);display:block}
+.subtitle{font-size:clamp(16px,2.4vw,21px);line-height:1.8;color:#ded6d0;max-width:570px;margin:32px auto 0}
+.scroll{position:absolute;bottom:28px;display:grid;gap:10px;justify-items:center;font:10px Arial,sans-serif;letter-spacing:.25em;color:#d4c7b5}
+.scroll i{height:36px;width:1px;background:linear-gradient(var(--gold),transparent);animation:drop 1.8s infinite}
+.scene{background:linear-gradient(145deg,#171d2b,#252435 60%,#45333d)}
+.scene:before{content:"";position:absolute;width:60vw;aspect-ratio:1;border-radius:50%;background:#c78d7b18;filter:blur(70px);top:10%;right:-20%}
+.content{width:min(100%,850px);position:relative;z-index:1}
+.kicker{font:10px Arial,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:20px}
+h2{font-size:clamp(36px,7vw,72px);font-weight:400;letter-spacing:-.04em;line-height:1.05;margin:0 0 28px}
+.copy{font-size:clamp(18px,2.4vw,23px);line-height:1.85;color:#e4dcd5;max-width:720px}
+.copy p{margin:0 0 18px}
+.quote{margin:42px 0 0;padding:22px 0 22px 26px;border-left:1px solid var(--gold);font-size:clamp(20px,3vw,30px);line-height:1.5;color:#f0d7b5;font-style:italic}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:42px}
+.card{min-height:175px;padding:24px 20px;border:1px solid #e8c58a38;background:linear-gradient(145deg,#ffffff0b,#ffffff03);backdrop-filter:blur(8px);transition:transform .4s,border-color .4s}
+.card:hover{transform:translateY(-7px);border-color:#e8c58a99}
+.card .symbol{font-size:25px;color:var(--gold);margin-bottom:22px}
+.card h3{font-size:21px;font-weight:400;margin:0 0 9px}
+.card p{font:13px/1.7 Arial,sans-serif;color:var(--muted);margin:0}
+.final{background:radial-gradient(ellipse at 50% 50%,#59424a 0%,#242437 42%,#101522 78%);text-align:center}
+.final .content{max-width:780px}
+.signature{font-size:clamp(25px,4vw,38px);font-style:italic;color:var(--gold);margin-top:42px}
+.heart{display:inline-block;color:var(--pink);font-size:25px;animation:beat 1.8s infinite;margin-top:28px}
+footer{position:absolute;bottom:20px;font:10px Arial,sans-serif;letter-spacing:.18em;color:#aaa1a0}
+.reveal{opacity:0;transform:translateY(35px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.7,.2,1)}.reveal.visible{opacity:1;transform:none}
+@keyframes rise{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+@keyframes rotate{to{transform:rotate(360deg)}}@keyframes float{50%{transform:translate(24px,30px)}}@keyframes drop{0%,100%{transform:scaleY(.5);transform-origin:top;opacity:.4}50%{transform:scaleY(1);opacity:1}}@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.2)}30%{transform:scale(1)}}
+@media(max-width:640px){nav{padding:16px 18px}.nav-hint{display:none}section{padding:90px 23px 65px}.cards{grid-template-columns:1fr;gap:10px;margin-top:28px}.card{min-height:0;padding:18px}.card .symbol{margin-bottom:10px}.copy{line-height:1.72}.quote{margin-top:28px}.hero:before{width:95vw}.hero:after{width:110vw}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<nav><div class="nav-mark"><span class="dot"></span> A SPECIAL DAY</div><div class="nav-hint">Для бабушки Иры · С любовью</div></nav>
+
+<section class="hero">
+  <span class="orbit"></span><span class="orbit two"></span>
+  <div class="hero-inner">
+    <div class="eyebrow">Сегодня весь мир немного светлее</div>
+    <h1>С днём<br><em>рождения,</em> Ира!</h1>
+    <p class="subtitle">Этот день — прекрасный повод сказать самые важные слова и напомнить, как много тепла ты даришь окружающим.</p>
+  </div>
+  <div class="scroll">ЛИСТАЙТЕ ВНИЗ<i></i></div>
+</section>
+
+<section class="scene">
+  <div class="content reveal">
+    <div class="kicker">Несколько искренних слов</div>
+    <h2>Пусть жизнь<br>будет наполнена светом.</h2>
+    <div class="copy">
+      <p>Дорогая бабушка Ира, от всей души поздравляю тебя с днём рождения!</p>
+      <p>Пусть каждый новый день приносит тебе хорошие новости, приятные встречи и маленькие поводы для улыбки. Пусть рядом всегда будут любимые люди, а дома живут уют, спокойствие и счастье.</p>
+    </div>
+    <div class="quote">Желаю тебе крепкого здоровья, душевного равновесия и как можно больше счастливых мгновений.</div>
+  </div>
+</section>
+
+<section class="scene">
+  <div class="content reveal">
+    <div class="kicker">Самые главные пожелания</div>
+    <h2>Побольше того,<br>что делает счастливыми.</h2>
+    <div class="cards">
+      <article class="card"><div class="symbol">✳</div><h3>Здоровья</h3><p>Пусть всегда будут силы, бодрость и отличное самочувствие.</p></article>
+      <article class="card"><div class="symbol">✧</div><h3>Радости</h3><p>Пусть будет больше тёплых встреч, улыбок и приятных неожиданностей.</p></article>
+      <article class="card"><div class="symbol">∞</div><h3>Счастья</h3><p>Желаю любви близких, уюта и ещё множества прекрасных лет.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="content reveal">
+    <div class="kicker">И самое важное</div>
+    <h2>Спасибо, что ты<br><em style="color:var(--gold)">у нас есть.</em></h2>
+    <div class="copy" style="margin:auto">Пусть впереди у тебя будет ещё много поводов собираться вместе, смеяться, делиться новостями и создавать тёплые воспоминания.</div>
+    <div class="signature">С любовью и самыми добрыми пожеланиями</div>
+    <div class="heart">♥</div>
+  </div>
+  <footer>С ДНЁМ РОЖДЕНИЯ, БАБУШКА ИРА</footer>
+</section>
+<script>
+const progress=document.getElementById('progress');
+function updateProgress(){const max=document.documentElement.scrollHeight-innerHeight;progress.style.width=(max>0?scrollY/max*100:0)+'%'}
+addEventListener('scroll',updateProgress,{passive:true});updateProgress();
+const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}}),{threshold:.16});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>
